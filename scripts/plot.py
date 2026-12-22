@@ -9,11 +9,6 @@ for r in rows:
     labels.append(r["version"] + " (" + r["flags"] + ")")
     values.append(float(r["gops"]))
 
-print(len(rows))
-print(rows[0])
-print(labels)
-print(values)
-
 
 
 

@@ -1,3 +1,5 @@
+# Matmul
+
 # The Goal
 
 This project set out to find out how to make 1024 x 1024 matrix multiplication faster, and why loop ordering, tiling, compiler vectorization, int8 arithmetic, and BLAS affect its speed.

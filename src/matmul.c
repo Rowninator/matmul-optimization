@@ -67,7 +67,3 @@ int main(int argc, char **argv) {
     return 0;
 }
 
-
-# At a stride of 4,096 bytes, each 64 byte line the loop loads gives it 64 useful bytes. At a stride of 4 bytes, each line gives it 16 useful bytes. So the orders that should be fastest are the ones whose innermost loop uses a stride of 64 bytes.
-
-# I think reordering will help more, because it can improve cache locality, and the stride of 4 bytes shows it.

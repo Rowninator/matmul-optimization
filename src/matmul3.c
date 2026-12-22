@@ -22,7 +22,7 @@ static double gflops(int n, double seconds) {
     // “2.0 * n * n * n is in FLOPs. seconds is in seconds. Dividing the first by the second gives FLOPs/second. Dividing by 1e9 as well gives GFLOPs.”
 }
 
-// static int T = 0;   /* tile size, set from the command line */
+static int T = 0;   /* tile size, set from the command line */
 
 static void matmul_ijk(const float *A, const float *B, float *C, int n) {
     memset(C, 0, sizeof(float) * n * n);
@@ -75,10 +75,11 @@ static void tiled_ijk(const float *A, const float *B, float *C, int n) {
             }
         }
     } 
+}
 
 /* TODO: tiled i, k, j. Same idea, with the tile loops in order ii, kk, jj
    and the entry loops in order i, k, j. */
-static void tiled_ikj(restrict const float *A, restrict const float *B, restrict float *C, int n, int T) {
+static void tiled_ikj(const float *restrict A, const float *restrict B, float *restrict C, int n) {
     memset(C, 0, sizeof(float) * n * n);
     // ii: starting row of the current tile (0, T, 2T, ...)
     // kk: starting column of the current tile in A and starting row of the current tile in B
